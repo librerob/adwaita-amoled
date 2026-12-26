@@ -46,7 +46,7 @@ class Chooser(cs_themes.PictureChooserButton):
         return surface
 
 
-for accent in ('blue', 'yellow', 'gold', 'purple', 'green', 'red', 'orange', 'pink'):
+for accent in ('blue', 'yellow', 'gold', 'purple', 'green', 'red', 'orange', 'pink', 'white'):
     result = subprocess.run(['bash', str(ROOT / 'install.sh'), '--accent', accent],
                             capture_output=True, text=True)
     assert result.returncode == 0, result.stdout + result.stderr

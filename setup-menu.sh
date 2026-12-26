@@ -186,25 +186,25 @@ guided_user_themes_ready() {
 }
 
 guided_accent() {
-    local -a names=(blue yellow gold purple green red orange pink)
+    local -a names=(blue yellow gold purple green red orange pink white)
     local i
     printf '\nAccent color (AMOLED backgrounds are unchanged):\n'
     for i in "${!names[@]}"; do printf '  %s. %s\n' "$((i+1))" "${names[$i]}"; done
     printf '  0. Keep current choice (%s)\n' "$MENU_ACCENT"
-    menu_number 8 0
+    menu_number 9 0
     ((MENU_NUMBER == 0)) || MENU_ACCENT=${names[$((MENU_NUMBER-1))]}
     MENU_ACCENT_PICKED=true
     return 0
 }
 
 guided_icon_accent() {
-    local -a names=(blue yellow gold purple green red orange pink)
+    local -a names=(blue yellow gold purple green red orange pink white)
     local i
     printf '\nFolder icon color (independent of the theme accent):\n'
     printf '  1. Match theme accent (recommended)\n'
     for i in "${!names[@]}"; do printf '  %s. %s\n' "$((i+2))" "${names[$i]}"; done
     printf '  0. Keep current choice (%s)\n' "$MENU_ICON_ACCENT"
-    menu_number 9 0
+    menu_number 10 0
     case $MENU_NUMBER in
         0) ;;
         1) MENU_ICON_ACCENT=match ;;

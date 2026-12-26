@@ -57,7 +57,7 @@ def accent_paths(root):
             raise ValueError("invalid accent manifest")
         if (
             path.parts[0]
-            not in {"yellow", "gold", "purple", "green", "red", "orange", "pink"}
+            not in {"yellow", "gold", "purple", "green", "red", "orange", "pink", "white"}
             or str(Path(*path.parts[1:])) not in runtime | {"SHA256SUMS"}
             or name in seen
         ):
@@ -73,7 +73,7 @@ def accent_paths(root):
         names.append("accents/" + name)
     if not names:
         raise ValueError("empty accent manifest")
-    for accent in ("yellow", "gold", "purple", "green", "red", "orange", "pink"):
+    for accent in ("yellow", "gold", "purple", "green", "red", "orange", "pink", "white"):
         expected = {
             name.removeprefix(accent + "/")
             for name in seen

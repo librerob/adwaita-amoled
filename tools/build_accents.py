@@ -13,7 +13,7 @@ import generate_palette as palette
 import generate_icons as icons
 
 ROOT = Path(__file__).resolve().parents[1]
-NAMES = ("yellow", "gold", "purple", "green", "red", "orange", "pink")
+NAMES = ("yellow", "gold", "purple", "green", "red", "orange", "pink", "white")
 
 
 def manifest(files):
@@ -128,7 +128,7 @@ def main():
             dest.parent.mkdir(parents=True, exist_ok=True)
             dest.write_bytes(files[name])
     print(
-        f"Accent {'check' if args.check else 'build'} complete: {len(changed)} changed files, seven presets."
+        f"Accent {'check' if args.check else 'build'} complete: {len(changed)} changed files, {len(NAMES)} presets."
     )
 
 
