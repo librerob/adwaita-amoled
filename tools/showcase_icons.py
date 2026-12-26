@@ -11,7 +11,7 @@ OUTPUT = Path("extra/readme/folder-presets.svg")
 SVG = "http://www.w3.org/2000/svg"
 ET.register_namespace("", SVG)
 ET.register_namespace("xlink", "http://www.w3.org/1999/xlink")
-PRESETS = ("blue", "yellow", "gold", "purple", "green", "red", "orange", "pink")
+PRESETS = ("blue", "yellow", "gold", "purple", "green", "red", "orange", "pink", "white")
 SPECIAL = ("user-home", "folder-documents", "folder-download", "folder-music",
            "folder-pictures", "folder-videos")
 
@@ -44,21 +44,21 @@ def artwork(root, accent, name, prefix, x, y, size):
 def render(root=ROOT):
     base = palette.preset_colors(root, "blue")
     svg = ET.Element(f"{{{SVG}}}svg", {
-        "width": "960", "height": "440", "viewBox": "0 0 960 440",
+        "width": "960", "height": "652", "viewBox": "0 0 960 652",
         "role": "img", "aria-labelledby": "title description",
     })
     element(svg, "title", id="title").text = "Adwaita-AMOLED folder icon presets"
     element(svg, "desc", id="description").text = (
-        "Eight real icon presets: blue (default), yellow, gold, purple, green, red, orange and pink. "
+        "Nine real icon presets: blue (default), yellow, gold, purple, green, red, orange, pink and white. "
         "Each card shows the folder, Home, Documents, Downloads, Music, Pictures and Videos artwork."
     )
     svg.append(ET.Comment("Artwork: GNOME Project, Adwaita Icon Theme 51.0; palette derivatives under GNU LGPL v3. See icons/UPSTREAM.md and the included license texts."))
-    element(svg, "rect", width="960", height="440", rx="18", fill=base["background"])
+    element(svg, "rect", width="960", height="652", rx="18", fill=base["background"])
     for index, accent in enumerate(PRESETS):
         colors = palette.preset_colors(root, accent)
-        card = element(svg, "g", transform=f"translate({18 + (index % 4) * 234} {16 + (index // 4) * 212})",
+        card = element(svg, "g", transform=f"translate({18 + (index % 3) * 314} {16 + (index // 3) * 212})",
                        **{"font-family": "DejaVu Sans, sans-serif"})
-        element(card, "rect", width="220", height="196", rx="14",
+        element(card, "rect", width="296", height="196", rx="14",
                 fill=base["surface"], stroke=base["decorative_border"])
         element(card, "text", x="16", y="31", fill=colors["accent_text"],
                 **{"font-size": "18", "font-weight": "600"}).text = accent.capitalize()
@@ -66,9 +66,9 @@ def render(root=ROOT):
             element(card, "rect", x="145", y="14", width="59", height="22", rx="11", fill=base["pressed"])
             element(card, "text", x="174.5", y="29", fill=base["secondary_text"],
                     **{"font-size": "10", "text-anchor": "middle"}).text = "DEFAULT"
-        card.append(artwork(root, accent, "folder", f"{accent}-folder-", 62, 40, 96))
+        card.append(artwork(root, accent, "folder", f"{accent}-folder-", 100, 40, 96))
         for position, name in enumerate(SPECIAL):
-            card.append(artwork(root, accent, name, f"{accent}-{name}-", 15 + position * 33, 155, 24))
+            card.append(artwork(root, accent, name, f"{accent}-{name}-", 48 + position * 36, 155, 24))
     ET.indent(svg, space="  ")
     return ET.tostring(svg, encoding="unicode") + "\n"
 

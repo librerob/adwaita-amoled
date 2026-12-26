@@ -210,6 +210,36 @@
         "accent_menu_border": "#311926",
         "accent_menu_border_hover": "#24131c"
       }
+    },
+    "white": {
+      "colors": {
+        "accent_text": "#ffffff",
+        "accent_text_hover": "#ffffff",
+        "accent_fill": "#707070",
+        "accent_fill_hover": "#737373",
+        "accent_fill_pressed": "#595959",
+        "accent_checked": "#707070",
+        "accent_indicator": "#ffffff",
+        "accent_surface": "#181818",
+        "accent_cursorline": "#202020",
+        "accent_selection": "#303030",
+        "accent_syntax_soft": "#e6e6e6",
+        "accent_disabled": "#383838",
+        "accent_disabled_hover": "#454545",
+        "accent_gradient_start": "#595959",
+        "accent_gradient_end": "#737373",
+        "accent_deep": "#595959",
+        "accent_deeper": "#484848",
+        "accent_deepest": "#383838",
+        "accent_bottom_border": "#080808",
+        "accent_backdrop_text": "#cccccc",
+        "accent_ripple": "#ffffff",
+        "accent_disabled_selection_text": "#b0b0b0",
+        "accent_menu_surface": "#181818",
+        "accent_menu_surface_hover": "#222222",
+        "accent_menu_border": "#424242",
+        "accent_menu_border_hover": "#555555"
+      }
     }
   }
 }

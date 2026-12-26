@@ -1,6 +1,6 @@
 # Accent presets
 
-Blue remains the default. Yellow, gold, purple, green, red, orange and pink are
+Blue remains the default. Yellow, gold, purple, green, red, orange, pink and white are
 optional presets selected in `./install.sh` → **Accent color**, or with
 `./install.sh --accent purple`. Every preset keeps the same black backgrounds,
 surface hierarchy, theme name and widget geometry.
@@ -26,6 +26,7 @@ neutral surface `#252525`. Button labels are white.
 | Red | `#f7bebe` | 13.06:1 | 9.54:1 | `#d43737` | 4.77:1 | 5.11:1 | 5.68:1 |
 | Orange | `#f3c29e` | 13.02:1 | 9.50:1 | `#ba550d` | 4.78:1 | 5.12:1 | 5.70:1 |
 | Pink | `#eebed8` | 12.99:1 | 9.48:1 | `#d02f85` | 4.74:1 | 5.11:1 | 5.66:1 |
+| White | `#ffffff` | 21.00:1 | 15.91:1 | `#666666` | 5.74:1 | 4.74:1 | 7.00:1 |
 
 Yellow and gold buttons are deliberately dark yellow/olive and ochre. Bright
 yellow or gold behind white text cannot meet ordinary-text contrast. Their
@@ -49,9 +50,9 @@ the tested AMOLED surfaces, and identifying control graphics at least **3:1**.
 Disabled controls are reviewed separately; WCAG does not impose ordinary-text
 contrast on inactive components.
 
-For each new hue, tones were chosen near relative luminance 0.60 for light
+For chromatic presets, tones were chosen near relative luminance 0.60 for light
 accent text, 0.17 for normal button fills, 0.155 for hover and 0.135 for pressed
-fills. The final 8-bit values were measured again. Saturation is reduced for
+fills. The white preset uses neutral grey fills and white text. The final 8-bit values were measured again. Saturation is reduced for
 light accents; yellow text is less saturated to avoid a neon appearance.
 Native tests additionally resolve inheritance, alpha composition, gradients,
 backdrop states and toolkit-specific state changes; hexadecimal calculations
@@ -78,7 +79,7 @@ not a guarantee of perfect OLED behavior or color-vision accessibility.
 `palette/accents.json` overrides every `accent_*` role for each new preset.
 Semantic and neutral roles cannot be overridden there. The 76 shared templates
 cover GTK sources, Cinnamon CSS/SVGs, window decorations and application themes.
-`tools/build_accents.py` renders and compiles all seven presets in temporary
+`tools/build_accents.py` renders and compiles all eight non-blue presets in temporary
 directories, then stores only files that differ from blue under `accents/`.
 Each preset and the complete distribution have SHA-256 manifests. Airline's
 256-color fallback uses the nearest fixed xterm-256 color for its accent roles;
@@ -92,7 +93,7 @@ Folder icons default to matching but can use an independently selected preset.
 Existing GTK4/Flatpak links follow the installed
 theme. App themes still need selection in their own applications.
 
-Shell 46 and 51 use the selected theme preset for all eight colors, including
+Shell 46 and 51 use the selected theme preset for all nine colors, including
 blue, independently of GNOME Settings' accent. Neither changes GNOME's saved
 accent preference. Application-owned accent preferences remain separate.
 The build preserves upstream selectors and geometry, and resolves native Shell

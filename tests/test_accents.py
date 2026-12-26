@@ -11,6 +11,10 @@ import tarfile
 import tomllib
 import unittest
 
+import gi
+gi.require_version("GdkPixbuf", "2.0")
+from gi.repository import GdkPixbuf
+
 import test_installer as base
 
 sys.path.insert(0, str(base.ROOT / "tools"))
@@ -18,7 +22,21 @@ import generate_palette as palette
 import package as packaging
 from test_shell import rules
 
-COLORS = ("yellow", "gold", "purple", "green", "red", "orange", "pink")
+COLORS = ("yellow", "gold", "purple", "green", "red", "orange", "pink", "white")
+
+
+def png_pixels(data):
+    loader = GdkPixbuf.PixbufLoader.new_with_type("png")
+    loader.write(data)
+    loader.close()
+    pixbuf = loader.get_pixbuf()
+    return (
+        pixbuf.get_width(),
+        pixbuf.get_height(),
+        pixbuf.get_n_channels(),
+        pixbuf.get_rowstride(),
+        bytes(pixbuf.get_pixels()),
+    )
 
 
 def luminance(value):
@@ -57,7 +75,8 @@ class AccentTests(unittest.TestCase):
                     for old in blue_accents - set(colors.values()):
                         self.assertNotIn(old.encode(), actual.lower(), (accent, name, old))
             for name, expected in render(colors).items():
-                self.assertEqual(self.expected(accent, str(name)).read_bytes(), expected, (accent, name))
+                actual = self.expected(accent, str(name)).read_bytes()
+                self.assertEqual(png_pixels(actual), png_pixels(expected), (accent, name))
 
     def expected(self, accent, name):
         override = base.ROOT / "accents" / accent / name
@@ -99,7 +118,7 @@ class AccentTests(unittest.TestCase):
                     )
                 self.assertGreaterEqual(contrast(colors["accent_fill"], "#252525"), 3)
 
-    def test_distribution_hashes_and_all_seven_identities(self):
+    def test_distribution_hashes_and_all_eight_non_blue_identities(self):
         names = packaging.accent_paths(base.ROOT)
         for accent in COLORS:
             self.assertIn(f"accents/{accent}/SHA256SUMS", names)

@@ -41,7 +41,7 @@ Default destination: ${XDG_DATA_HOME:-$HOME/.local/share}/themes/Adwaita-AMOLED
 
   -l, --libadwaita          Replace native GTK4 override files with theme links
   -a, --activate            Select the theme for the current desktop
-      --accent COLOR        blue, yellow, gold, purple, green, red, orange, pink
+      --accent COLOR        blue, yellow, gold, purple, green, red, orange, pink, white
                             Default: keep installed color, or blue for a new install
       --icon-accent COLOR   Independent folder color, or match (default)
                             Used with --icons; keeps the installed choice on updates
@@ -84,13 +84,13 @@ EOF
 installed_accent() {
     local name=blue
     if [[ -f $1/accent-name && ! -L $1/accent-name ]]; then IFS= read -r name < "$1/accent-name" || :; fi
-    case $name in blue|yellow|gold|purple|green|red|orange|pink) printf '%s\n' "$name" ;; *) printf 'blue\n' ;; esac
+    case $name in blue|yellow|gold|purple|green|red|orange|pink|white) printf '%s\n' "$name" ;; *) printf 'blue\n' ;; esac
 }
 
 installed_icon_accent() {
     local name=match
     if [[ -f $1/icon-accent && ! -L $1/icon-accent ]]; then IFS= read -r name < "$1/icon-accent" || :; fi
-    case $name in match|blue|yellow|gold|purple|green|red|orange|pink) printf '%s\n' "$name" ;; *) printf 'match\n' ;; esac
+    case $name in match|blue|yellow|gold|purple|green|red|orange|pink|white) printf '%s\n' "$name" ;; *) printf 'match\n' ;; esac
 }
 
 # GTK theme selection and the portal's app appearance preference are separate.
@@ -193,8 +193,8 @@ for tool in realpath rm mkdir cp ln chmod mv mktemp flock stat; do
 done
 [[ $GTK_MODE =~ ^(auto|legacy|modern)$ ]] || die 'GTK4 mode must be auto, legacy or modern.'
 [[ $SHELL_VERSION =~ ^(auto|46|51)$ ]] || die 'Shell version must be auto, 46 or 51.'
-case $ACCENT in auto|blue|yellow|gold|purple|green|red|orange|pink) ;; *) die 'Unknown accent color. Use blue, yellow, gold, purple, green, red, orange or pink.' ;; esac
-case $ICON_ACCENT in auto|match|blue|yellow|gold|purple|green|red|orange|pink) ;; *) die 'Unknown folder icon color. Use match, blue, yellow, gold, purple, green, red, orange or pink.' ;; esac
+case $ACCENT in auto|blue|yellow|gold|purple|green|red|orange|pink|white) ;; *) die 'Unknown accent color. Use blue, yellow, gold, purple, green, red, orange, pink or white.' ;; esac
+case $ICON_ACCENT in auto|match|blue|yellow|gold|purple|green|red|orange|pink|white) ;; *) die 'Unknown folder icon color. Use match, blue, yellow, gold, purple, green, red, orange, pink or white.' ;; esac
 $RECOLOR && { $REMOVE || $LIBADWAITA || ((${#FLATPAKS[@]})); } && die '--recolor changes existing themes; use installation/removal separately for GTK4 overrides or Flatpak permissions.'
 if $SYSTEM; then
     ((EUID == 0)) || die 'Use sudo with --system.'
